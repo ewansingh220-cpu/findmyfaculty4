@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find My Faculty | Campus Locator</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind Colors & Font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1D4ED8', // Darker Blue for main elements
+                        'accent-green': '#10B981', // Vibrant Green for action/live
+                        'gray-bg': '#F4F7F9', // Light, professional background
+                        'soft-blue': '#E0F2FF', // Very light blue for background contrast
+                        'light-green': '#D1FAE5', // Very light green for AI section
+                        'dark-gray': '#1F2937', // Darker text/section color
+                        'logo-red': '#DC2626', // Custom red for the new logo pin
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Use Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for professional look and icons */
+        .icon-text {
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .icon-text svg {
+            flex-shrink: 0;
+            margin-right: 0.5rem;
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-bg font-sans text-dark-gray">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-lg sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            
+            <!-- LOGO AREA: New SVG Logo -->
+            <div class="flex items-center space-x-2">
+                <!-- SVG Logo: Red Map Pin with Professional Figure Inside -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="80" height="96" preserveAspectRatio="xMidYMid meet">
+  <mask id="holeMask" x="0" y="0" width="200" height="240" maskUnits="userSpaceOnUse">
+    <rect x="0" y="0" width="200" height="240" fill="white"/>
+    <circle cx="100" cy="74" r="46" fill="black"/>
+  </mask>
+  <path d="M100 4C64 4 36 32 36 66c0 46 64 118 64 118s64-72 64-118C164 32 136 4 100 4z"
+      fill="#DC2626" mask="url(#holeMask)"/>
+  <ellipse cx="100" cy="192" rx="44" ry="10" fill="#8B1D1D" opacity="0.09"/>
+  <g transform="translate(100,74)">
+    <circle cx="0" cy="-4" r="20" fill="#F4C8A8"/>
+    <path d="M-20,-8C-20,-26 20,-26 20,-8C18,-6 10,-8 6,-8C2,-8 -2,-6 -6,-6C-10,-6 -18,-6 -20,-8z" fill="#111111"/>
+    <g stroke="#111111" stroke-width="2.2" fill="none">
+      <circle cx="-8" cy="-2" r="7"/>
+      <circle cx="8" cy="-2" r="7"/>
+      <path d="M-1 -2 L1 -2"/>
+    </g>
+    <path d="M-8 14 L0 6 L8 14 L12 8 L0 0 L-12 8 Z" fill="#ffffff" transform="translate(0,6)"/>
+    <path d="M-36 44 L-18 4 L-6 18 L0 12 L6 18 L18 4 L36 44 L0 44 Z" fill="#111111" transform="translate(0,6)"/>
+    <path d="M0 18 L4 28 L0 34 L-4 28 Z" fill="#000000" transform="translate(0,6)"/>
+    <path d="M-8 16 L0 8 L8 16 L0 12 Z" fill="#ffffff" transform="translate(0,6)"/>
+  </g>
+  <circle cx="100" cy="74" r="48" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.85"/>
+</svg>
+                
+                <h1 class="text-2xl font-bold text-primary-blue hidden sm:block">Find My Faculty</h1>
+            </div>
+            
+            <nav class="hidden md:block text-sm font-medium">
+                <!-- Navigation links matching the screenshot -->
+                <a href="#search" class="text-gray-600 hover:text-primary-blue transition duration-150 p-3 rounded-md">Search Directory</a>
+                <a href="#features" class="text-gray-600 hover:text-primary-blue transition duration-150 p-3 rounded-md">Features</a>
+                <a href="#about" class="text-gray-600 hover:text-primary-blue transition duration-150 p-3 rounded-md">How It Works</a>
+                <a href="#contact" class="text-gray-600 hover:text-primary-blue transition duration-150 p-3 rounded-md">Contact</a>
+                <a href="#search" class="bg-primary-blue text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition duration-150 ml-6 shadow-md">Search Faculty Now</a>
+            </nav>
+            <button class="md:hidden p-2 rounded-md hover:bg-gray-100 transition duration-150 text-primary-blue" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-50 border-t border-gray-200">
+            <a href="#search" class="block py-2 px-4 text-gray-700 hover:bg-gray-200">Search Directory</a>
+            <a href="#features" class="block py-2 px-4 text-gray-700 hover:bg-gray-200">Features</a>
+            <a href="#about" class="block py-2 px-4 text-gray-700 hover:bg-gray-200">How It Works</a>
+            <a href="#contact" class="block py-2 px-4 text-white bg-primary-blue hover:bg-blue-800">Contact</a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- Hero/Search Section (Centralized Layout) -->
+        <section id="search" class="py-12 text-center bg-soft-blue/70 border-b-4 border-primary-blue rounded-xl shadow-2xl">
+            <h2 class="text-4xl font-extrabold text-primary-blue mb-4">Find Your Faculty</h2>
+            <p class="text-xl text-dark-gray mb-8 font-medium">Search by Name, Cabin, or Email across the campus directory.</p>
+
+            <!-- Prominent Search Bar -->
+            <div class="max-w-3xl mx-auto bg-white p-2 rounded-xl shadow-2xl flex items-center border-4 border-primary-blue/20">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-400 ml-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                <input type="text" id="searchInput" placeholder="Search by Name, Cabin, or Email..." class="flex-grow p-3 text-lg border-none focus:ring-0 focus:outline-none placeholder-gray-400" aria-label="Search Input" oninput="filterFaculty()">
+                <button id="searchButton" onclick="filterFaculty()" class="bg-accent-green text-white font-semibold px-6 py-3 rounded-lg hover:bg-emerald-600 transition duration-150 shadow-md flex-shrink-0 hidden sm:block">
+                    Filter
+                </button>
+            </div>
+        </section>
+
+        <!-- Search Results Area (Card Grid) -->
+        <section class="mt-8 py-6">
+            <h3 class="text-3xl font-bold text-dark-gray mb-6 border-b pb-3">Available Faculty</h3>
+            <div id="searchResultsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Faculty cards will be rendered here on load -->
+            </div>
+            <p id="noResults" class="hidden text-center text-red-500 font-semibold p-6">No faculty found matching your filter criteria.</p>
+        </section>
+        
+        <!-- ============================================== -->
+        <!-- UPDATED ABOUT SECTION -->
+        <!-- ============================================== -->
+        <section id="about" class="py-16 mt-16">
+            <div class="max-w-5xl mx-auto text-center">
+                <h2 class="text-5xl font-extrabold mb-10">
+                    <span class="text-dark-gray">About</span> <span class="text-accent-green">Find My Faculty</span>
+                </h2>
+
+                <p class="text-xl text-gray-700 leading-relaxed mb-8">
+                    Students often waste time walking across the campus trying to find the right teacher for signatures, doubts, project work, or assignments. This platform organizes all faculty details in one place so students can quickly search and connect without confusion.
+                </p>
+                <p class="text-xl font-semibold text-primary-blue leading-relaxed">
+                    Our mission is to eliminate wasted time and make academic guidance accessible instantly.
+                </p>
+            </div>
+        </section>
+        
+        <!-- FEATURES SECTION (Unchanged from previous update) -->
+        <section id="features" class="py-16 mt-16">
+            <h2 class="text-4xl font-extrabold text-center text-primary-blue mb-12">Why Use Find My Faculty?</h2>
+
+            <div class="bg-white p-8 rounded-xl shadow-2xl border-t-8 border-accent-green/80">
+                <h3 class="text-3xl font-bold text-dark-gray mb-6 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-accent-green mr-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" /></svg>
+                    Core Features at a Glance
+                </h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="p-4 bg-gray-50 rounded-lg border-l-4 border-primary-blue shadow-md">
+                        <h4 class="text-xl font-semibold text-primary-blue mb-2">Real-Time Location</h4>
+                        <p class="text-gray-600">See the current, dynamically updated status of faculty members—whether they are in their cabin, at a seminar, or out of office.</p>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-lg border-l-4 border-primary-blue shadow-md">
+                        <h4 class="text-xl font-semibold text-primary-blue mb-2">AI Email Assistant</h4>
+                        <p class="text-gray-600">Instantly draft professional and courteous email requests for meetings, doubts, or project queries, saving you valuable time.</p>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-lg border-l-4 border-primary-blue shadow-md">
+                        <h4 class="text-xl font-semibold text-primary-blue mb-2">Comprehensive Directory</h4>
+                        <p class="text-gray-600">Quickly filter and search the entire faculty directory by name, department, cabin number, or even email address.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Get in Touch Form (Kept Simple) -->
+        <section id="contact" class="py-16 mt-16 bg-white rounded-xl shadow-lg border-t-4 border-primary-blue">
+            <h3 class="text-3xl font-bold text-center text-primary-blue mb-10">Get in Touch</h3>
+            <div class="max-w-xl mx-auto p-6 bg-gray-50 rounded-xl shadow-xl">
+                <form onsubmit="handleContactSubmit(event)">
+                    <div class="mb-5">
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+                        <input type="text" id="name" name="name" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue" required>
+                    </div>
+                    <div class="mb-5">
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Your Email</label>
+                        <input type="email" id="email" name="email" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                        <textarea id="message" name="message" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-accent-green text-white font-semibold py-3 rounded-lg hover:bg-emerald-600 transition duration-150 shadow-lg">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="mb-2">&copy; 2025 Find My Faculty | Making Academic Guidance Accessible</p>
+        </div>
+    </footer>
+
+    <!-- Global Modal (Used for Contact Submit Messages) -->
+    <div id="global-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50 p-4">
+        <div class="bg-white p-6 rounded-xl shadow-2xl max-w-sm w-full">
+            <h4 id="global-modal-title" class="text-xl font-bold text-primary-blue mb-4"></h4>
+            <p id="global-modal-body" class="text-gray-700 mb-6"></p>
+            <button onclick="closeModal('global-modal')" class="w-full bg-accent-green text-white font-semibold py-2 rounded-lg hover:bg-emerald-600 transition duration-150">
+                Close
+            </button>
+        </div>
+    </div>
+
+
+    <!-- FACULTY DETAIL MODAL -->
+    <div id="detail-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50 p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto transform transition-all">
+            <!-- Modal Header -->
+            <div class="sticky top-0 bg-primary-blue text-white p-4 flex justify-between items-center rounded-t-xl">
+                <h2 id="modal-faculty-name" class="text-2xl font-bold"></h2>
+                <button onclick="closeModal('detail-modal')" class="text-white hover:text-gray-200 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+
+            <!-- Modal Body Content -->
+            <div class="p-6 grid md:grid-cols-2 gap-8">
+                <!-- Left Column: Details & Description -->
+                <div>
+                    <h3 class="text-xl font-semibold text-primary-blue mb-3 border-b pb-1">Contact and Location</h3>
+                    <div id="modal-details" class="space-y-3 text-dark-gray">
+                        <!-- Details will be populated here -->
+                    </div>
+
+                    <h3 class="text-xl font-semibold text-primary-blue mt-6 mb-3 border-b pb-1">Faculty Description</h3>
+                    <p id="modal-faculty-description" class="text-gray-600 leading-relaxed bg-soft-blue/50 p-4 rounded-lg border-l-4 border-accent-green italic shadow-sm">
+                        <!-- Description will be populated here -->
+                    </p>
+                </div>
+
+                <!-- Right Column: AI Communication Assistant -->
+                <div class="bg-light-green p-6 rounded-xl shadow-inner border-2 border-accent-green/50">
+                    <h3 class="text-2xl font-bold text-accent-green mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2 align-middle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                        AI Communication Assistant
+                    </h3>
+                    
+                    <form onsubmit="draftEmailRequest(event)">
+                        <input type="hidden" id="ai-faculty-email" name="email">
+                        <div class="mb-4">
+                            <label for="email-purpose" class="block text-sm font-medium text-dark-gray mb-1">What is the purpose of your email?</label>
+                            <input type="text" id="email-purpose" placeholder="e.g., Requesting a meeting for project proposal" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue" required>
+                        </div>
+                        <button type="submit" class="w-full bg-accent-green text-white font-semibold py-3 rounded-lg hover:bg-emerald-700 transition duration-150 shadow-lg mb-4">
+                            Draft Email Request
+                        </button>
+                    </form>
+
+                    <!-- AI Draft Output Area -->
+                    <div id="ai-draft-output" class="hidden mt-4 pt-4 border-t border-accent-green/40">
+                        <h4 class="font-bold text-primary-blue mb-2">Generated Email Draft:</h4>
+                        <textarea id="ai-draft-textarea" rows="8" class="w-full p-3 bg-white border border-gray-300 rounded-lg text-sm font-mono whitespace-pre-wrap" readonly></textarea>
+                        <a id="email-to-link" href="#" class="block text-center mt-3 bg-primary-blue text-white font-semibold py-2 rounded-lg hover:bg-blue-800 transition duration-150 shadow-md">
+                            Open in Email Client (Gmail/Outlook)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // --- Faculty Data ---
+        const CU_MAP_BASE_URL = "https://www.google.com/maps/search/Chandigarh+University,+Mohali,+Punjab/@30.7676,76.5746,15z/";
+        const MAP_LOCATIONS = [
+            { text: "Project Lab", query: "C-Block+CU+Project+Lab", statusText: "Teaching (Project Lab)", iconColor: 'text-orange-500' },
+            { text: "Library (C-Block)", query: "C-Block+CU+Library", statusText: "In Meeting (Library)", iconColor: 'text-purple-500' },
+            { text: "Admin Block", query: "Admin+Block+CU", statusText: "Out of Office (Available by Email)", iconColor: 'text-red-500' },
+            { text: "D-Block Cabin Area", query: "D-Block+CU+Faculty+Cabins", statusText: "In Cabin [Cabin Number]", iconColor: 'text-accent-green' },
+            { text: "Auditorium", query: "CU+Auditorium", statusText: "At Seminar (Auditorium)", iconColor: 'text-yellow-500' },
+        ];
+
+        function getLiveStatus(index, cabin) {
+            const loc = MAP_LOCATIONS[index % MAP_LOCATIONS.length];
+            let statusDisplay = loc.statusText.includes("[Cabin Number]") ? loc.statusText.replace("[Cabin Number]", cabin) : loc.statusText;
+            const mapLink = loc.statusText.includes("Out of Office") 
+                ? CU_MAP_BASE_URL + "?entry=ttu"
+                : `https://www.google.com/maps/search/${loc.query}/@30.7676,76.5746,15z/?entry=ttu`;
+
+            return { 
+                display: statusDisplay, 
+                mapUrl: mapLink,
+                locationText: loc.text,
+                iconColor: loc.iconColor
+            };
+        }
+
+        const facultyData = [
+            { name: "Aman", department: "Electrical Engineering", cabin: "D1-609", email: "aman123@gmail.com", officeHours: "Mon-Fri, 9:30 AM - 3:30 PM", description: "Aman is an **Expert in Data Structures and Algorithms**, known for his incredibly clear explanations. He is highly valued for mentoring students in complex core engineering concepts.", statusIndex: 3 },
+            { name: "Ashish", department: "Mechanical Engineering", cabin: "C3-304", email: "ashish33@gmail.com", officeHours: "Tue-Thu, 11:00 AM - 4:30 PM", description: "Ashish mentors future engineers with a strong focus on **practical applications and robotics**. He is enthusiastic and always provides constructive feedback on design projects.", statusIndex: 1 },
+            { name: "Meena", department: "Humanities", cabin: "A1-104", email: "meena99@gmail.com", officeHours: "Mon-Fri, 9:30 AM - 1:30 PM", description: "Meena is known for being **Highly accessible for thesis guidance** and research consultations. Her insightful perspectives help students articulate complex arguments effectively.", statusIndex: 2 },
+            { name: "Priya Sharma", department: "Information Technology", cabin: "B4-202", email: "priya.s@cu.edu", officeHours: "Mon/Wed, 10:00 AM - 12:00 PM", description: "Priya specializes in **AI ethics and machine learning policy**, making her a crucial resource for modern tech students. She is very approachable and encourages critical thinking.", statusIndex: 0 },
+            { name: "Dev", department: "Computer Science", cabin: "A2-301", email: "dev.t@cu.edu", officeHours: "Tue/Fri, 2:00 PM - 4:00 PM", description: "Dev is **Passionate about thermodynamics and fluid mechanics**, always willing to debate concepts. He uses creative analogies to help students grasp difficult scientific principles.", statusIndex: 3 },
+            { name: "Uday", department: "Management", cabin: "D1-603", email: "uday.g@cu.edu", officeHours: "Wed, 9:00 AM - 11:00 AM", description: "Uday is a **meticulous researcher in Financial Management**, great for project doubts. His structured approach to complex financial models benefits many aspiring analysts.", statusIndex: 2 },
+            { name: "Tara", department: "Computer Science", cabin: "C3-501", email: "tara.r@cu.edu", officeHours: "Mon/Wed/Fri, 10:00 AM - 1:00 PM", description: "Tara is known for **simplifying complex algorithms** and helping students prepare rigorously for coding interviews. She offers targeted and practical advice.", statusIndex: 1 },
+            { name: "Neha Arora", department: "Management", cabin: "H2-405", email: "neha.a@cu.edu", officeHours: "Thu, 1:00 PM - 3:00 PM", description: "Neha is **dedicated to marketing strategy and consumer behavior**. Her lectures are engaging, often incorporating real-world case studies that resonate with students.", statusIndex: 0 },
+            { name: "Karan", department: "Electronics Engineering", cabin: "J5-808", email: "karan.p@cu.edu", officeHours: "Tue/Thu, 9:30 AM - 11:30 AM", description: "Karan is an **energetic lecturer in Embedded Systems and IoT**. He inspires students through hands-on labs and cutting-edge technology discussions.", statusIndex: 4 },
+            { name: "Sameer", department: "Civil Engineering", cabin: "L6-220", email: "sameer.v@cu.edu", officeHours: "Fri, 10:00 AM - 1:00 PM", description: "Sameer **provides excellent career advice and guidance** on structural engineering projects. Students appreciate his mentorship approach and deep industry knowledge.", statusIndex: 3 },
+            { name: "Yash", department: "Languages", cabin: "M9-909", email: "yash.g@cu.edu", officeHours: "Mon/Wed/Fri, 4:00 PM - 5:00 PM", description: "Yash is a **friendly professor in Creative Writing and English Literature**. He fosters a supportive classroom environment where students feel comfortable exploring their artistic potential.", statusIndex: 2 },
+            { name: "Deepika", department: "Biotechnology", cabin: "K7-301", email: "deepika.j@cu.edu", officeHours: "Mon, 1:00 PM - 2:00 PM", description: "Deepika **leads the research in molecular biology and genetics**. Her dedication to scientific inquiry is infectious, encouraging students to pursue advanced research.", statusIndex: 4 },
+        ];
+
+
+        // --- Global Utility Functions ---
+
+        function showModal(id, title = null, message = null) {
+            if (title && message) {
+                document.getElementById('global-modal-title').textContent = title;
+                document.getElementById('global-modal-body').textContent = message;
+                document.getElementById('global-modal').classList.remove('hidden');
+            } else {
+                document.getElementById(id).classList.remove('hidden');
+            }
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // --- Core Application Logic ---
+
+        /**
+         * Renders the search results dynamically in a grid of cards.
+         */
+        function renderResults(results) {
+            const container = document.getElementById('searchResultsContainer');
+            const noResults = document.getElementById('noResults');
+
+            container.innerHTML = '';
+            
+            if (results.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+
+            const cardHtml = results.map(faculty => {
+                const status = getLiveStatus(faculty.statusIndex, faculty.cabin);
+                return `
+                    <div 
+                        class="bg-white p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 cursor-pointer border-t-4 border-primary-blue/70"
+                        onclick="openFacultyDetail('${faculty.name}')"
+                    >
+                        <h4 class="text-xl font-bold text-dark-gray mb-4">${faculty.name}</h4>
+                        <p class="text-sm font-medium text-primary-blue mb-3">${faculty.department}</p>
+                        
+                        <!-- Cabin/Room -->
+                        <div class="icon-text text-dark-gray mb-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="text-accent-green" viewBox="0 0 20 20" fill="currentColor"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" /></svg>
+                            Cabin: <span class="font-semibold ml-1">${faculty.cabin}</span>
+                        </div>
+
+                        <!-- Live Status / Location -->
+                        <div class="icon-text mb-3 ${status.iconColor} font-medium">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm-7-8a7 7 0 1114 0 7 7 0 01-14 0zm7-5a1 1 0 100 2 1 1 0 000-2zm0 6a1 1 0 100 2 1 1 0 000-2z" clip-rule="evenodd" /></svg>
+                            Live: <span class="ml-1">${status.display}</span> 
+                        </div>
+                        
+                        <!-- Office Hours -->
+                        <div class="icon-text text-dark-gray">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="text-accent-green" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l3 3a1 1 0 001.414-1.414L11 9.586V6z" clip-rule="evenodd" /></svg>
+                            Hours: <span class="font-medium ml-1">${faculty.officeHours.split(',')[0]}...</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = cardHtml;
+        }
+
+        /**
+         * Handles the search/filter logic based on input value.
+         */
+        function filterFaculty() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            if (query === "") {
+                renderResults(facultyData);
+                return;
+            }
+
+            const filtered = facultyData.filter(faculty =>
+                faculty.name.toLowerCase().includes(query) ||
+                faculty.department.toLowerCase().includes(query) ||
+                faculty.cabin.toLowerCase().includes(query) ||
+                faculty.email.toLowerCase().includes(query)
+            );
+
+            renderResults(filtered);
+        }
+
+        /**
+         * Populates and opens the detailed faculty modal.
+         */
+        function openFacultyDetail(facultyName) {
+            const faculty = facultyData.find(f => f.name === facultyName);
+            if (!faculty) {
+                showModal('global-modal', 'Error', 'Faculty member not found.');
+                return;
+            }
+
+            const status = getLiveStatus(faculty.statusIndex, faculty.cabin);
+            const detailContainer = document.getElementById('modal-details');
+            
+            // Reset AI form area
+            document.getElementById('ai-draft-output').classList.add('hidden');
+            document.getElementById('email-purpose').value = '';
+
+            // Set Data for AI Assistant
+            document.getElementById('ai-faculty-email').value = faculty.email;
+
+            // 1. Set Name and Description
+            document.getElementById('modal-faculty-name').textContent = `${faculty.name} (${faculty.department})`;
+            document.getElementById('modal-faculty-description').innerHTML = faculty.description;
+
+            // 2. Populate Details
+            detailContainer.innerHTML = `
+                <div class="icon-text">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="text-primary-blue" viewBox="0 0 20 20" fill="currentColor"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" /></svg>
+                    <span class="font-bold">Cabin/Room:</span> <span class="ml-1">${faculty.cabin}</span>
+                </div>
+                <div class="icon-text">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="text-primary-blue" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+                    <span class="font-bold">Email:</span> <a href="mailto:${faculty.email}" class="hover:underline text-primary-blue font-medium ml-1">${faculty.email}</a>
+                </div>
+                <div class="icon-text">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="text-primary-blue" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l3 3a1 1 0 001.414-1.414L11 9.586V6z" clip-rule="evenodd" /></svg>
+                    <span class="font-bold">Office Hours:</span> <span class="ml-1">${faculty.officeHours}</span>
+                </div>
+                <div class="icon-text ${status.iconColor}">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" /></svg>
+                    <span class="font-bold">Live Status:</span> 
+                    <span class="ml-1">${status.display}</span> 
+                    <a href="${status.mapUrl}" target="_blank" rel="noopener noreferrer" class="text-primary-blue hover:text-blue-800 ml-2 text-sm font-normal">
+                        (View Map: ${status.locationText})
+                    </a>
+                </div>
+            `;
+
+            showModal('detail-modal');
+        }
+
+
+        /**
+         * Simulates AI Email Draft Generation.
+         */
+        function draftEmailRequest(event) {
+            event.preventDefault();
+            const purpose = document.getElementById('email-purpose').value.trim();
+            const email = document.getElementById('ai-faculty-email').value;
+            const facultyName = document.getElementById('modal-faculty-name').textContent.split('(')[0].trim();
+
+            if (!purpose) return;
+
+            // Simple AI simulation logic
+            const subject = `Query regarding ${purpose.substring(0, 40)}${purpose.length > 40 ? '...' : ''}`;
+            const body = `Dear ${facultyName},\n\nI hope this email finds you well. I am writing to you regarding: "${purpose}".\n\nI would appreciate it if you could let me know if you have any available time during your office hours, or suggest an alternative time to discuss this.\n\nThank you for your time and assistance.\n\nSincerely,\n[Your Name]\n[Your Roll Number/Batch]`;
+
+            document.getElementById('ai-draft-textarea').value = body;
+            
+            // Encode subject and body for the mailto link
+            const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            document.getElementById('email-to-link').href = mailtoLink;
+            document.getElementById('ai-draft-output').classList.remove('hidden');
+        }
+
+
+        /**
+         * Handles the contact form submission.
+         */
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const name = document.getElementById('name').value;
+            // Simplified contact message display
+            showModal('global-modal', 'Message Sent!', `Thank you, ${name}! Your message has been sent. We will get back to you soon.`);
+            form.reset();
+        }
+
+        // --- Initialization ---
+
+        window.onload = function() {
+            // Initial render of all faculty on page load
+            renderResults(facultyData);
+        };
+
+        // Add live filtering based on text input
+        document.getElementById('searchInput').addEventListener('input', filterFaculty);
+        
+        // Allows pressing Enter to trigger the filter
+        document.getElementById('searchInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                filterFaculty();
+            }
+        });
+
+    </script>
+</body>
+</html>
